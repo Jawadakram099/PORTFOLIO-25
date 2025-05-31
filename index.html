@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-image: url(BACKGROUND\ WEB\ IMG.jpg);
+    background-repeat: no-repeat;
+    background-size:fit;
+    background-attachment: fixed;
+    background-color: rgba(200,100,0,.5);
+  background-blend-mode: multiply;
+    color: #f0f0f0;
+    line-height: 1.6;
+  }
+  header {
+    background: rgba(0,0,0,0.5);
+    position: fixed;
+    width: 100%;
+    top: 0; left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+  nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+  }
+  nav a {
+    color: #f0f0f0;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 1.2rem;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+  nav a:hover {
+    color: #ffd700;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 6rem auto 4rem;
+    padding: 0 1.5rem;
+  }
+  .hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .hero .profile-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  .profile-container h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+  }
+  .profile-container img {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 15px #ffd700bb;
+    border: 3px solid #ffd700;
+    background: #333;
+  }
+  .hero p {
+    font-size: 1.3rem;
+    font-weight: 300;
+    max-width: 700px;
+    margin-bottom: 2rem;
+    color: #eee;
+  }
+  .btn-primary {
+    background: #ffd700;
+    color: #222;
+    padding: 0.75rem 2rem;
+    border-radius: 30px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    box-shadow: 0 0 8px #ffd700aa;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+  }
+  .btn-primary:hover {
+    background: #ffec33;
+    box-shadow: 0 0 16px #ffec33bb;
+  }
+  section {
+    margin-bottom: 5rem;
+  }
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #ffd700;
+    display: inline-block;
+    padding-bottom: 0.25rem;
+  }
+  .about {
+    font-size: 1.2rem;
+    max-width: 700px;
+  }
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .skill {
+    background: rgba(255, 215, 0, 0.15);
+    padding: 0.8rem 1rem;
+    border-radius: 20px;
+    flex: 1 1 120px;
+    text-align: center;
+    font-weight: 600;
+    color: #fff;
+    box-shadow: 0 0 6px #ffd700aa;
+    transition: transform 0.3s ease;
+  }
+  .skill:hover {
+    transform: scale(1.3);
+    box-shadow: 0 0 12px #ffec33dd;
+  }
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  .project-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    box-shadow: 0 0 8px #ffd700aa;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background 0.3s ease;
+  }
+  .project-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .project-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    background: #333;
+  }
+  .project-title {
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: #ffd700;
+    margin-bottom: 0.6rem;
+  }
+  .project-desc {
+    flex-grow: 1;
+    font-size: 1rem;
+    margin-bottom: 1.3rem;
+  }
+  .project-links a {
+    color: #ffd700;
+    margin-right: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .project-links a:hover {
+    color: #ffec33;
+  }
+  .contact {
+    max-width: 600px;
+  }
+  .contact p {
+    margin-bottom: 1.5rem;
+  }
+  .social-links a {
+    display: inline-block;
+    margin-right: 1.5rem;
+    font-size: 1.5rem;
+    color: #ffd700;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .social-links a:hover {
+    color: #ffec33;
+  }
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.5);
+    color: #eee;
+    font-weight: 300;
+  }
+  @media (max-width: 600px) {
+    .hero .profile-container h1 {
+      font-size: 2rem;
+    }
+    .hero {
+      min-height: auto;
+      margin-top: 6rem;
+    }
+    nav {
+      flex-direction: column;
+      align-items: center;
+    }
+    nav a {
+      margin: 0.3rem 0;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <div class="logo" style="font-weight:700; font-size:1.4rem; color:#ffd700;">MyPortfolio</div>
+    <div>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </nav>
+</header>
+<main class="container">
+  <section class="hero" id="home">
+    <div class="profile-container">
+      <h1>JAWAD AKRAM</h1>
+      <img src="PROFILE PICTURE.jpg" alt="Your Personal Image" />
+    </div>
+    <p>I'm a passionate developer crafting modern and beautiful web experiences.</p>
+    <button class="btn-primary" onclick="scrollToSection('contact')">Get in Touch</button>
+  </section>
+  <section id="about">
+    <h2>About Me</h2>
+    <p class="about">I am a full-stack web developer with a knack for creating sleek, responsive websites and powerful web applications. I enjoy turning ideas into reality using code and continuously learning new technologies to enhance my skills.</p>
+  </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">HTML5</div>
+      <div class="skill">CSS3</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">React</div>
+      <div class="skill">Node.js</div>
+      <div class="skill">Responsive Design</div>
+    </div>
+  </section>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <img src="FOODPANDA.png" alt="Project One Image" class="project-img" />
+        <div class="project-title">FOOD PANDA</div>
+        <div class="project-desc">A modern app that will used to order food from restaurant and get some groceries.</div>
+        <div class="project-links">
+          <a href="#" target="_blank" rel="noopener">View Code</a>
+          <a href="#" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="NASA.png" alt="Project Two Image" class="project-img" />
+        <div class="project-title">NASA</div>
+        <div class="project-desc">A web that fetch with api to give latest updates about space from nasa.</div>
+        <div class="project-links">
+          <a href="#" target="_blank" rel="noopener">View Code</a>
+          <a href="#" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="OUTFITTERS.webp" alt="Project Three Image" class="project-img" />
+        <div class="project-title">OUTFITTERS</div>
+        <div class="project-desc">its a clothing store used for ordering clothes and other stuff.</div>
+        <div class="project-links">
+          <a href="#" target="_blank" rel="noopener">View Code</a>
+          <a href="#" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>I'd love to hear from you! Feel free to reach out via social media or send me an email at <a href="akr.jawad0909@gmail.com" style="color:#ffd700;">akr.jawad0909@gmail.com</a>.</p>
+    <p>whatsapp : 03289218300</p>
+    <p>github : @Jawadakram099</p>
+    <div class="social-links" aria-label="Social media links">
+      <a href="https://github.com/" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">&#x1F5C3;</a>
+      <a href="https://www.linkedin.com/in/%D8%AC%D9%88%D8%A7%D8%AF-%D8%A7%DA%A9%D8%B1%D9%85-94a297368/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">&#128188;</a>
+      <a href="https://twitter.com/" target="_blank" rel="noopener" title="Twitter" aria-label="Twitter">&#128081;</a>
+    </div>
+  </section>
+</main>
+<footer>
+  &copy; 2025 JAWAD AKRAM. PRODUCTS ARE UNDER TESTING PHASE.
+</footer>
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+  document.querySelectorAll('a.nav-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href').slice(1);
+      scrollToSection(targetId);
+    });
+  });
+</script>
+</body>
+</html>
